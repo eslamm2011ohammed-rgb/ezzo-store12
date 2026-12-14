@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZZO ECOMMERCE | متجر معدات التصوير الاحترافية</title>
+
+  <!-- خطوط جوجل: Cairo للعربية و Montserrat للإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- مكتبة Tailwind CSS للتصميم السريع والمتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ezzoBlack: '#0B0B0B',
+            ezzoCard: '#141414',
+            ezzoBorder: '#242424',
+            ezzoRed: '#E31E24',
+            ezzoRedHover: '#B81419',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #0B0B0B;
+      color: #FFFFFF;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* شريط التمرير */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0B0B; }
+    ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E31E24; }
+
+    /* توهج خلفي أحمر للبانر */
+    .hero-glow {
+      background: radial-gradient(circle at 25% 50%, rgba(227, 30, 36, 0.25) 0%, rgba(11, 11, 11, 0) 65%);
+    }
+
+    /* تأثيرات بطاقات المنتجات */
+    .product-card {
+      background: #141414;
+      border: 1px solid #242424;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .product-card:hover {
+      border-color: #E31E24;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px -10px rgba(227, 30, 36, 0.28);
+    }
+
+    /* حركة ناعمة للظهور */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.35s ease forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ezzoRed selection:text-white">
+
+  <!-- ==================== الشريط العلوي (Navbar) ==================== -->
+  <header class="sticky top-0 z-40 bg-ezzoBlack/95 backdrop-blur-md border-b border-ezzoBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-2 flex items-center justify-between gap-3 flex-wrap">
+
+      <!-- الشعار الرسمي EZZO -->
+      <a href="#top" onclick="returnToStore()" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow-md group-hover:scale-105 transition">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M35 28 C35 12, 65 12, 65 28" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M22 28 H78 V62 C78 78, 65 88, 50 88 C35 88, 22 78, 22 62 Z" fill="#0B0B0B"/>
+            <circle cx="50" cy="56" r="18" fill="#E31E24"/>
+            <path d="M58 56 H41 C41 62, 46 66, 53 66 H62 L60 72 H51 C40 72, 34 65, 34 55 C34 45, 41 39, 51 39 C60 39, 65 45, 65 53 C65 54.5, 64.8 55.5, 64.5 56 Z M41.5 51 H58 C57.5 47, 54.5 44.5, 50.5 44.5 C46 44.5, 42.5 47, 41.5 51 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="text-left" dir="ltr">
+          <div class="font-montserrat font-black text-xl tracking-wider text-white leading-none">EZZO</div>
+          <div class="font-montserrat text-[9px] tracking-[0.26em] text-gray-400 mt-1">ECOMMERCE</div>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav id="store-nav" class="hidden lg:flex items-center gap-7 text-sm font-semibold">
+        <button type="button" onclick="filterCategory('الكل')" class="nav-cat text-ezzoRed transition">الرئيسية</button>
+        <button type="button" onclick="filterCategory('الكاميرات')" class="nav-cat text-gray-300 hover:text-white transition">الكاميرات</button>
+        <button type="button" onclick="filterCategory('العدسات')" class="nav-cat text-gray-300 hover:text-white transition">العدسات</button>
+        <button type="button" onclick="filterCategory('الإضاءة')" class="nav-cat text-gray-300 hover:text-white transition">الإضاءة</button>
+        <button type="button" onclick="filterCategory('الإكسسوارات')" class="nav-cat text-gray-300 hover:text-white transition">الإكسسوارات</button>
+      </nav>
+
+      <!-- البحث + السلة + زر لوحة التحكم -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div id="search-box" class="relative hidden sm:block">
+          <input
+            type="search"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحث عن كاميرا، عدسة..."
+            class="bg-[#181818] border border-ezzoBorder text-sm text-white placeholder-gray-500 rounded-full pr-9 pl-4 py-2 w-48 md:w-60 focus:outline-none focus:border-ezzoRed transition"
+          />
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+        </div>
+
+        <button type="button" id="cartBtn" onclick="toggleCart(true)" class="relative p-2.5 rounded-full bg-[#181818] border border-ezzoBorder hover:border-ezzoRed transition">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-white"></i>
+          <span id="cartBadge" class="absolute -top-1 -right-1 bg-ezzoRed text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" id="viewSwitchBtn" onclick="handleAdminButtonClick()" class="flex items-center gap-2 bg-ezzoRed hover:bg-ezzoRedHover text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-full transition shadow-lg shadow-ezzoRed/20">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span id="viewSwitchText">لوحة التحكم</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. واجهة المتجر (STOREFRONT) ==================== -->
+  <main id="storeView" class="flex-1 animate-fade">
+
+    <!-- البانر الرئيسي -->
+    <section class="relative overflow-hidden border-b border-ezzoBorder hero-glow">
+      <div class="absolute -left-20 top-10 w-64 h-64 rounded-full border-[24px] border-ezzoRed/20 pointer-events-none"></div>
+      <div class="absolute right-10 bottom-8 w-36 h-36 rounded-full border-[16px] border-ezzoRed/15 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+        <div class="text-right space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ezzoRed/15 border border-ezzoRed/40 text-ezzoRed text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-ezzoRed animate-pulse"></span>
+            تشكيلة 2026 الاحترافية
+          </span>
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-tight text-white">
+            أطلق إبداعك مع أفضل <span class="text-ezzoRed">معدات التصوير</span> الاحترافية
+          </h1>
+          <p class="text-gray-400 text-base sm:text-lg max-w-xl leading-relaxed">
+            اكتشف أحدث الكاميرات السينمائية، العدسات الفاخرة، وأنظمة الإضاءة المتكاملة بضمان رسمي وتوصيل سريع لجميع المدن.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#products-section" class="bg-ezzoRed hover:bg-ezzoRedHover text-white font-bold px-8 py-3.5 rounded-full transition shadow-lg shadow-ezzoRed/30 flex items-center gap-2">
+              <span>تسوق الآن</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </a>
+            <button type="button" onclick="filterCategory('الكل')" class="bg-[#181818] hover:bg-[#222222] border border-ezzoBorder text-white font-semibold px-6 py-3.5 rounded-full transition">
+              عرض الكل
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center">
+          <div class="absolute inset-0 bg-ezzoRed/25 blur-3xl rounded-full scale-75"></div>
+          <img
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"
+            alt="كاميرا احترافية"
+            class="relative z-10 w-full max-w-md rounded-2xl border border-ezzoRed/40 shadow-2xl object-cover aspect-[4/3]"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المنتجات المميزة -->
+    <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+            <span class="w-2 h-8 bg-ezzoRed rounded-full inline-block"></span>
+            المنتجات المميزة
+          </h2>
+          <p class="text-gray-400 text-sm mt-1">اختر من بين أحدث المعدات المعتمدة لصناع المحتوى والمصورين</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="categoryPills">
+          <button type="button" onclick="filterCategory('الكل')" data-cat="الكل" class="pill-btn bg-ezzoRed text-white px-4 py-2 rounded-full text-xs font-bold transition">الكل</button>
+          <button type="button" onclick="filterCategory('الكاميرات')" data-cat="الكاميرات" class="pill-btn bg-[#181818] text-gray-300 hover:text-white border border-ezzoBorder px-4 py-2 rounded-full text-xs font-bold transition">الكاميرات</button>
+          <button type="button" onclick="filterCategory('العدسات')" data-cat="العدسات" class="pill-btn bg-[#181818] text-gray-300 hover:text-white border border-ezzoBorder px-4 py-2 rounded-full text-xs font-bold transition">العدسات</button>
+          <button type="button" onclick="filterCategory('الإضاءة')" data-cat="الإضاءة" class="pill-btn bg-[#181818] text-gray-300 hover:text-white border border-ezzoBorder px-4 py-2 rounded-full text-xs font-bold transition">الإضاءة</button>
+          <button type="button" onclick="filterCategory('الإكسسوارات')" data-cat="الإكسسوارات" class="pill-btn bg-[#181818] text-gray-300 hover:text-white border border-ezzoBorder px-4 py-2 rounded-full text-xs font-bold transition">الإكسسوارات</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. لوحة التحكم (ADMIN DASHBOARD) ==================== -->
+  <section id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-ezzoBorder">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+          <i data-lucide="shield-check" class="w-7 h-7 text-ezzoRed"></i>
+          لوحة تحكم متجر EZZO
+        </h1>
+        <p class="text-gray-400 text-sm mt-1">إدارة المخزون، متابعة الطلبات، وتحديث الأسعار بشكل فوري</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminTab('overview')" id="tab-overview" class="admin-tab bg-ezzoRed text-white px-4 py-2 rounded-lg text-sm font-bold transition">نظرة عامة</button>
+        <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab bg-[#181818] text-gray-300 border border-ezzoBorder px-4 py-2 rounded-lg text-sm font-bold transition">المنتجات</button>
+        <button type="button" onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab bg-[#181818] text-gray-300 border border-ezzoBorder px-4 py-2 rounded-lg text-sm font-bold transition">الطلبات</button>
+        <button type="button" onclick="lockAdminPanel()" class="bg-[#181818] hover:bg-ezzoRed text-gray-200 hover:text-white border border-ezzoBorder px-4 py-2 rounded-lg text-sm font-bold transition">قفل اللوحة</button>
+      </div>
+    </div>
+
+    <!-- التبويب 1: نظرة عامة -->
+    <div id="admin-panel-overview" class="mt-8 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-ezzoCard border border-ezzoBorder p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-gray-400 text-sm">
+            <span>إجمالي المبيعات</span>
+            <i data-lucide="dollar-sign" class="w-5 h-5 text-ezzoRed"></i>
+          </div>
+          <div id="statRevenue" class="text-2xl font-black text-white mt-3">0 د.ل</div>
+          <div class="text-xs text-emerald-400 mt-1">محسوبة من الطلبات المسجلة</div>
+        </div>
+
+        <div class="bg-ezzoCard border border-ezzoBorder p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-gray-400 text-sm">
+            <span>عدد الطلبات</span>
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-ezzoRed"></i>
+          </div>
+          <div id="statOrders" class="text-2xl font-black text-white mt-3">0 طلب</div>
+          <div class="text-xs text-gray-400 mt-1">تحديث مباشر مع المتجر</div>
+        </div>
+
+        <div class="bg-ezzoCard border border-ezzoBorder p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-gray-400 text-sm">
+            <span>المنتجات النشطة</span>
+            <i data-lucide="camera" class="w-5 h-5 text-ezzoRed"></i>
+          </div>
+          <div id="statProducts" class="text-2xl font-black text-white mt-3">0 منتجات</div>
+          <div class="text-xs text-gray-400 mt-1">جاهزة للعرض والبيع</div>
+        </div>
+
+        <div class="bg-ezzoCard border border-ezzoBorder p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-gray-400 text-sm">
+            <span>حالة الهوية البصرية</span>
+            <i data-lucide="palette" class="w-5 h-5 text-ezzoRed"></i>
+          </div>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="w-6 h-6 rounded-full bg-[#0B0B0B] border border-white/30" title="#0B0B0B"></span>
+            <span class="w-6 h-6 rounded-full bg-[#E31E24]" title="#E31E24"></span>
+            <span class="w-6 h-6 rounded-full bg-[#FFFFFF]" title="#FFFFFF"></span>
+            <span class="text-xs text-gray-300 font-bold mr-1">مفعّلة</span>
+          </div>
+          <div class="text-xs text-gray-400 mt-2">مطابقة لشعار EZZO</div>
+        </div>
+      </div>
+
+      <div class="bg-ezzoCard border border-ezzoBorder p-6 rounded-2xl">
+        <h3 class="font-bold text-lg text-white mb-6">أداء المبيعات الأسبوعي</h3>
+        <div class="grid grid-cols-7 gap-3 items-end h-44 pt-4">
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/40 hover:bg-ezzoRed transition rounded-t-lg" style="height: 45%"></div>
+            <span class="text-xs text-gray-400">السبت</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/60 hover:bg-ezzoRed transition rounded-t-lg" style="height: 65%"></div>
+            <span class="text-xs text-gray-400">الأحد</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/50 hover:bg-ezzoRed transition rounded-t-lg" style="height: 55%"></div>
+            <span class="text-xs text-gray-400">الإثنين</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed hover:bg-ezzoRed transition rounded-t-lg" style="height: 90%"></div>
+            <span class="text-xs text-gray-400">الثلاثاء</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/70 hover:bg-ezzoRed transition rounded-t-lg" style="height: 75%"></div>
+            <span class="text-xs text-gray-400">الأربعاء</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/85 hover:bg-ezzoRed transition rounded-t-lg" style="height: 85%"></div>
+            <span class="text-xs text-gray-400">الخميس</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[40px] bg-ezzoRed/40 hover:bg-ezzoRed transition rounded-t-lg" style="height: 40%"></div>
+            <span class="text-xs text-gray-400">الجمعة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- التبويب 2: إدارة المنتجات -->
+    <div id="admin-panel-products" class="hidden mt-8 space-y-6">
+      <div class="bg-ezzoCard border border-ezzoBorder p-6 rounded-2xl">
+        <h3 class="font-bold text-lg text-white mb-4 flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-ezzoRed"></i>
+          إضافة معدة تصوير جديدة
+        </h3>
+        <form onsubmit="addNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <input type="text" id="newProdName" required placeholder="اسم المنتج (مثال: كاميرا Sony A7)" class="bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none">
+          <select id="newProdCat" class="bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none">
+            <option value="الكاميرات">الكاميرات</option>
+            <option value="العدسات">العدسات</option>
+            <option value="الإضاءة">الإضاءة</option>
+            <option value="الإكسسوارات">الإكسسوارات</option>
+          </select>
+          <input type="number" id="newProdPrice" min="1" required placeholder="السعر (د.ل)" class="bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none">
+          <input type="url" id="newProdImg" placeholder="رابط الصورة (اختياري)" class="bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none">
+          <button type="submit" class="bg-ezzoRed hover:bg-ezzoRedHover text-white font-bold rounded-xl py-2.5 px-4 text-sm transition">
+            + إضافة للمتجر
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-ezzoCard border border-ezzoBorder rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-[#1A1A1A] text-gray-400 border-b border-ezzoBorder">
+              <tr>
+                <th class="p-4">المنتج</th>
+                <th class="p-4">التصنيف</th>
+                <th class="p-4">السعر</th>
+                <th class="p-4">المخزون</th>
+                <th class="p-4 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTable" class="divide-y divide-ezzoBorder"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- التبويب 3: إدارة الطلبات -->
+    <div id="admin-panel-orders" class="hidden mt-8">
+      <div class="bg-ezzoCard border border-ezzoBorder rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-[#1A1A1A] text-gray-400 border-b border-ezzoBorder">
+              <tr>
+                <th class="p-4">رقم الطلب</th>
+                <th class="p-4">العميل</th>
+                <th class="p-4">المنتجات</th>
+                <th class="p-4">الإجمالي</th>
+                <th class="p-4">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTable" class="divide-y divide-ezzoBorder"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== نافذة كلمة السر للأدمن ==================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAdminAuthModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-ezzoCard border border-ezzoBorder rounded-2xl p-6 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-ezzoBorder">
+        <h3 class="text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="lock" class="w-5 h-5 text-ezzoRed"></i>
+          دخول لوحة تحكم الأدمن
+        </h3>
+        <button type="button" onclick="closeAdminAuthModal()" class="p-1.5 text-gray-400 hover:text-white rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminPassword(event)" class="mt-4 space-y-4">
+        <p class="text-xs text-gray-400">أدخل كلمة السر الخاصة بالأدمن لفتح لوحة التحكم.</p>
+        <input
+          type="password"
+          id="adminPasswordInput"
+          required
+          autocomplete="current-password"
+          placeholder="أدخل كلمة السر..."
+          class="w-full bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none"
+        />
+        <p id="adminAuthError" class="hidden text-xs font-bold text-red-400">كلمة السر غير صحيحة، حاول مرة أخرى.</p>
+        <div class="flex items-center gap-3 pt-1">
+          <button type="submit" class="flex-1 bg-ezzoRed hover:bg-ezzoRedHover text-white font-bold py-2.5 rounded-xl text-sm transition">
+            دخول
+          </button>
+          <button type="button" onclick="closeAdminAuthModal()" class="px-5 py-2.5 rounded-xl bg-[#181818] hover:bg-[#222] border border-ezzoBorder text-gray-300 text-sm font-bold transition">
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== سلة التسوق الجانبية (Cart Drawer) ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-full max-w-md bg-ezzoCard border-r border-ezzoBorder flex flex-col justify-between p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-ezzoBorder">
+        <h3 class="text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-ezzoRed"></i>
+          سلة المشتريات
+        </h3>
+        <button type="button" onclick="toggleCart(false)" class="p-2 text-gray-400 hover:text-white rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto py-4 space-y-4"></div>
+
+      <div class="pt-4 border-t border-ezzoBorder space-y-4">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span class="text-gray-400">الإجمالي الكلي:</span>
+          <span id="cartTotal" class="text-xl font-black text-ezzoRed">0 د.ل</span>
+        </div>
+        <input type="text" id="customerNameInput" placeholder="أدخل اسمك لإتمام الطلب..." class="w-full bg-[#0B0B0B] border border-ezzoBorder rounded-xl px-4 py-2.5 text-sm text-white focus:border-ezzoRed focus:outline-none">
+        <button type="button" onclick="checkoutOrder()" class="w-full bg-ezzoRed hover:bg-ezzoRedHover text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-ezzoRed/25">
+          تأكيد الطلب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ezzoCard border border-ezzoRed text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-bold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-ezzoRed"></span>
+    <span id="toastMsg">تمت العملية بنجاح</span>
+  </div>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-[#080808] border-t border-ezzoBorder py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-montserrat font-black text-white">EZZO ECOMMERCE</span>
+        <span>— جميع الحقوق محفوظة © 2026</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>الهوية البصرية: أسود • أحمر • أبيض</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== البرمجة والتفاعل (JavaScript) ==================== -->
+  <script>
+    // كلمة السر الخاصة بالأدمن (يمكنك تغييرها من هنا)
+    const ADMIN_PASSWORD = "ezzo2026";
+
+    const STORAGE_KEYS = {
+      products: "ezzo_products_data_v1",
+      orders: "ezzo_orders_data_v1",
+      auth: "ezzo_admin_logged_in_v1"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "كاميرا سينمائية Sony FX3 Full-Frame",
+        category: "الكاميرات",
+        price: 12500,
+        stock: 5,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "عدسة فاخرة 24-70mm f/2.8 GM II",
+        category: "العدسات",
+        price: 6800,
+        stock: 8,
+        image: "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "حامل كاميرا احترافي Carbon Tripod",
+        category: "الإكسسوارات",
+        price: 950,
+        stock: 15,
+        image: "https://images.unsplash.com/photo-1584006682522-dc17d6c0d9ac?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "كاميرا Canon EOS R5 Mirrorless",
+        category: "الكاميرات",
+        price: 11200,
+        stock: 4,
+        image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "إضاءة استوديو Godox SL-150W LED",
+        category: "الإضاءة",
+        price: 1450,
+        stock: 10,
+        image: "https://images.unsplash.com/photo-1527011046414-4781f1f94f8c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "عدسة بورتريه 85mm f/1.4 Art",
+        category: "العدسات",
+        price: 3900,
+        stock: 6,
+        image: "https://images.unsplash.com/photo-1519638831568-d9897f54ed69?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "مانع اهتزاز DJI RS 3 Pro Gimbal",
+        category: "الإكسسوارات",
+        price: 2750,
+        stock: 7,
+        image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "حقيبة إضاءة Softbox Octagon 120cm",
+        category: "الإضاءة",
+        price: 580,
+        stock: 12,
+        image: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      { id: "#EZ-1042", customer: "أحمد المنصوري", items: "كاميرا Sony FX3", total: 12500, status: "مكتمل" },
+      { id: "#EZ-1043", customer: "سارة الترهوني", items: "عدسة 24-70mm + حامل", total: 7750, status: "تم الشحن" },
+      { id: "#EZ-1044", customer: "محمد الكيلاني", items: "إضاءة Godox SL-150W", total: 1450, status: "قيد المراجعة" }
+    ];
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function persistData() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+    }
+
+    let products = loadData(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+    let orders = loadData(STORAGE_KEYS.orders, DEFAULT_ORDERS);
+    let isAdminUnlocked = sessionStorage.getItem(STORAGE_KEYS.auth) === "true";
+    let cart = [];
+    let currentCategory = "الكل";
+    let searchQuery = "";
+    let isAdminView = false;
+
+    function renderStoreProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "الكل" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/3] bg-[#0B0B0B] overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+              <span class="absolute top-3 right-3 bg-ezzoBlack/85 border border-ezzoBorder text-[11px] font-bold px-2.5 py-1 rounded-full text-gray-200">
+                ${product.category}
+              </span>
+            </div>
+            <div class="p-4 text-center">
+              <h3 class="font-bold text-white text-base line-clamp-1">${product.name}</h3>
+              <div class="text-ezzoRed font-black text-lg mt-1.5">${Number(product.price).toLocaleString()} د.ل</div>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <button type="button" onclick="addToCart(${product.id})" class="w-full bg-ezzoRed hover:bg-ezzoRedHover text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>أضف إلى السلة</span>
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "pill-btn bg-ezzoRed text-white px-4 py-2 rounded-full text-xs font-bold transition";
+        } else {
+          btn.className = "pill-btn bg-[#181818] text-gray-300 hover:text-white border border-ezzoBorder px-4 py-2 rounded-full text-xs font-bold transition";
+        }
+      });
+      renderStoreProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderStoreProducts();
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `${totalPrice.toLocaleString()} د.ل`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-500 py-16">السلة فارغة حالياً</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3 bg-[#0B0B0B] border border-ezzoBorder p-3 rounded-xl">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+          <div class="flex-1">
+            <h4 class="text-sm font-bold text-white line-clamp-1">${item.name}</h4>
+            <div class="text-xs text-ezzoRed font-bold mt-1">${Number(item.price).toLocaleString()} د.ل</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-[#181818] text-white font-bold hover:bg-ezzoRed">-</button>
+            <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-[#181818] text-white font-bold hover:bg-ezzoRed">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("hidden", !open);
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast("السلة فارغة! أضف منتجات أولاً.");
+        return;
+      }
+      const customer = document.getElementById("customerNameInput").value.trim() || "عميل زائر";
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const itemsSummary = cart.map(i => `${i.name} (×${i.qty})`).join("، ");
+
+      orders.unshift({
+        id: `#EZ-${Math.floor(1045 + Math.random() * 900)}`,
+        customer,
+        items: itemsSummary,
+        total,
+        status: "قيد المراجعة"
+      });
+
+      persistData();
+      cart = [];
+      document.getElementById("customerNameInput").value = "";
+      updateCartUI();
+      toggleCart(false);
+      renderAdminData();
+      showToast("تم إرسال طلبك بنجاح! يمكنك متابعته من لوحة التحكم.");
+    }
+
+    // إدارة الدخول بكلمة سر للوحة التحكم
+    function handleAdminButtonClick() {
+      if (isAdminView) {
+        returnToStore();
+        return;
+      }
+      if (isAdminUnlocked) {
+        openAdminDashboardView();
+      } else {
+        openAdminAuthModal();
+      }
+    }
+
+    function openAdminAuthModal() {
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminAuthError").classList.add("hidden");
+      document.getElementById("adminAuthModal").classList.remove("hidden");
+      lucide.createIcons();
+      setTimeout(() => document.getElementById("adminPasswordInput").focus(), 50);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").classList.add("hidden");
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById("adminPasswordInput").value;
+      if (inputPass === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.auth, "true");
+        closeAdminAuthModal();
+        openAdminDashboardView();
+        showToast("تم تسجيل الدخول إلى لوحة التحكم");
+      } else {
+        document.getElementById("adminAuthError").classList.remove("hidden");
+      }
+    }
+
+    function openAdminDashboardView() {
+      isAdminView = true;
+      document.getElementById("storeView").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+      document.getElementById("viewSwitchText").textContent = "العودة للمتجر";
+      renderAdminData();
+    }
+
+    function returnToStore() {
+      isAdminView = false;
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("storeView").classList.remove("hidden");
+      document.getElementById("viewSwitchText").textContent = "لوحة التحكم";
+      renderStoreProducts();
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(STORAGE_KEYS.auth);
+      returnToStore();
+      showToast("تم قفل لوحة التحكم");
+    }
+
+    function switchAdminTab(tab) {
+      ["overview", "products", "orders"].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? "admin-tab bg-ezzoRed text-white px-4 py-2 rounded-lg text-sm font-bold transition"
+          : "admin-tab bg-[#181818] text-gray-300 border border-ezzoBorder px-4 py-2 rounded-lg text-sm font-bold transition";
+      });
+    }
+
+    function renderAdminData() {
+      const totalRev = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById("statRevenue").textContent = `${totalRev.toLocaleString()} د.ل`;
+      document.getElementById("statOrders").textContent = `${orders.length} طلب`;
+      document.getElementById("statProducts").textContent = `${products.length} منتجات`;
+
+      document.getElementById("adminProductsTable").innerHTML = products.map(p => `
+        <tr class="hover:bg-[#1A1A1A] transition">
+          <td class="p-4 flex items-center gap-3">
+            <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-cover">
+            <span class="font-bold text-white">${p.name}</span>
+          </td>
+          <td class="p-4 text-gray-300">${p.category}</td>
+          <td class="p-4 font-bold text-ezzoRed">${Number(p.price).toLocaleString()} د.ل</td>
+          <td class="p-4 text-gray-300">${p.stock} قطع</td>
+          <td class="p-4 text-center">
+            <button type="button" onclick="deleteProduct(${p.id})" class="text-red-400 hover:text-red-300 bg-red-500/10 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              حذف
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("adminOrdersTable").innerHTML = orders.map((o, idx) => `
+        <tr class="hover:bg-[#1A1A1A] transition">
+          <td class="p-4 font-montserrat font-bold text-ezzoRed">${o.id}</td>
+          <td class="p-4 font-bold text-white">${o.customer}</td>
+          <td class="p-4 text-gray-300 max-w-xs truncate">${o.items}</td>
+          <td class="p-4 font-bold text-white">${Number(o.total).toLocaleString()} د.ل</td>
+          <td class="p-4">
+            <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-[#0B0B0B] border border-ezzoBorder rounded-lg px-3 py-1.5 text-xs text-white focus:border-ezzoRed">
+              <option ${o.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+              <option ${o.status === 'تم الشحن' ? 'selected' : ''}>تم الشحن</option>
+              <option ${o.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value;
+      const price = Number(document.getElementById("newProdPrice").value);
+      const image = document.getElementById("newProdImg").value.trim() || "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80";
+
+      if (!name || price <= 0) return;
+
+      products.unshift({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        stock: 10,
+        image
+      });
+
+      persistData();
+      e.target.reset();
+      renderAdminData();
+      renderStoreProducts();
+      showToast("تمت إضافة المنتج الجديد إلى المتجر بنجاح!");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      persistData();
+      renderAdminData();
+      renderStoreProducts();
+      showToast("تم حذف المنتج.");
+    }
+
+    function updateOrderStatus(idx, newStatus) {
+      if (!orders[idx]) return;
+      orders[idx].status = newStatus;
+      persistData();
+      showToast(`تم تحديث حالة الطلب ${orders[idx].id} إلى "${newStatus}"`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // التشغيل الأولي
+    renderStoreProducts();
+    updateCartUI();
+    renderAdminData();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
